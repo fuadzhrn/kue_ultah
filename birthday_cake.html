@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Cake</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            padding: 10px;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 95vw;
+            max-height: 95vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        canvas {
+            display: block;
+            background-color: #FFFDD0;
+            border-radius: 10px;
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-top: 15px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+        }
+        
+        /* Tablet */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+                margin-top: 12px;
+            }
+        }
+        
+        /* Mobile */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+                min-height: 100vh;
+            }
+            
+            .container {
+                padding: 15px;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+            
+            canvas {
+                max-height: 60vh;
+                width: 100%;
+                height: auto;
+            }
+            
+            h1 {
+                font-size: 20px;
+                margin-top: 10px;
+            }
+        }
+        
+        /* Small phones */
+        @media (max-width: 360px) {
+            .container {
+                padding: 10px;
+            }
+            
+            canvas {
+                max-height: 55vh;
+            }
+            
+            h1 {
+                font-size: 18px;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="canvas" width="900" height="700"></canvas>
+        <h1>🎉 Happy Birthday! 🎂</h1>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        let animationStep = 0;
+        const delayBetweenSteps = 300;
+
+        function clearCanvas() {
+            ctx.fillStyle = '#FFFDD0';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawFilledShape(x, y, width, height, color, borderColor, borderWidth = 2) {
+            ctx.fillStyle = color;
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = borderWidth;
+            ctx.fillRect(x, y, width, height);
+            ctx.strokeRect(x, y, width, height);
+        }
+
+        function drawCircle(x, y, radius, color, borderColor, borderWidth = 2) {
+            ctx.fillStyle = color;
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = borderWidth;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        function drawSemiCircle(x, y, radius, color, borderColor, borderWidth = 2) {
+            ctx.fillStyle = color;
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = borderWidth;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI);
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        function drawLine(x1, y1, x2, y2, color, width = 2) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+
+        function writeText(text, x, y, size, color, weight = 'bold') {
+            ctx.fillStyle = color;
+            ctx.font = `${weight} ${size}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x, y);
+        }
+
+        const animationFrames = [
+            // Frame 1: Base plate
+            () => {
+                drawFilledShape(centerX - 210, centerY + 80, 420, 15, '#D4A574', '#000000', 2);
+            },
+            // Frame 2: Bottom cake layer (brown)
+            () => {
+                drawFilledShape(centerX - 180, centerY + 20, 360, 60, '#8B4513', '#000000', 2);
+            },
+            // Frame 3: Middle cake layer (pink)
+            () => {
+                drawFilledShape(centerX - 160, centerY - 40, 320, 50, '#FFB6C1', '#000000', 2);
+            },
+            // Frame 4: Top cake layer (white)
+            () => {
+                drawFilledShape(centerX - 140, centerY - 100, 280, 60, '#FFFFFF', '#000000', 2);
+            },
+            // Frame 5-9: Toppings on brown layer
+            () => { drawSemiCircle(centerX - 130, centerY + 15, 10, '#FF1493', '#000000', 2); },
+            () => { drawSemiCircle(centerX - 80, centerY + 15, 10, '#FFD700', '#000000', 2); },
+            () => { drawSemiCircle(centerX - 30, centerY + 15, 10, '#FF6347', '#000000', 2); },
+            () => { drawSemiCircle(centerX + 20, centerY + 15, 10, '#32CD32', '#000000', 2); },
+            () => { drawSemiCircle(centerX + 70, centerY + 15, 10, '#00BFFF', '#000000', 2); },
+            () => { drawSemiCircle(centerX + 120, centerY + 15, 10, '#FF8C00', '#000000', 2); },
+            
+            // Frame 10-13: Toppings on pink layer
+            () => { drawSemiCircle(centerX - 110, centerY - 50, 8, '#FF1493', '#000000', 2); },
+            () => { drawSemiCircle(centerX - 40, centerY - 50, 8, '#FFD700', '#000000', 2); },
+            () => { drawSemiCircle(centerX + 40, centerY - 50, 8, '#32CD32', '#000000', 2); },
+            () => { drawSemiCircle(centerX + 110, centerY - 50, 8, '#00BFFF', '#000000', 2); },
+            
+            // Frame 14-17: Toppings on white layer
+            () => { drawSemiCircle(centerX - 90, centerY - 110, 8, '#FF1493', '#000000', 2); },
+            () => { drawSemiCircle(centerX, centerY - 110, 8, '#FFD700', '#000000', 2); },
+            () => { drawSemiCircle(centerX + 90, centerY - 110, 8, '#00BFFF', '#000000', 2); },
+            
+            // Frame 18: Left candle stick
+            () => {
+                drawFilledShape(centerX - 50, centerY - 140, 12, 40, '#FFD700', '#000000', 2);
+            },
+            // Frame 19: Right candle stick
+            () => {
+                drawFilledShape(centerX + 38, centerY - 140, 12, 40, '#FFD700', '#000000', 2);
+            },
+            // Frame 20: Center candle stick
+            () => {
+                drawFilledShape(centerX - 6, centerY - 150, 12, 50, '#FF6347', '#000000', 2);
+            },
+            
+            // Frame 21: Left flame
+            () => {
+                drawCircle(centerX - 44, centerY - 150, 6, '#FF4500', '#FF4500', 1);
+            },
+            // Frame 22: Right flame
+            () => {
+                drawCircle(centerX + 44, centerY - 150, 6, '#FF4500', '#FF4500', 1);
+            },
+            // Frame 23: Center flame
+            () => {
+                drawCircle(centerX, centerY - 160, 7, '#FFD700', '#FF4500', 1);
+            },
+            
+            // Frame 24: Write "Happy"
+            () => {
+                writeText('Happy', centerX - 200, centerY - 180, 48, '#FF1493', 'bold');
+            },
+            // Frame 25: Write "Birthday"
+            () => {
+                writeText('Birthday', centerX + 200, centerY - 180, 48, '#FF1493', 'bold');
+            },
+            // Frame 26: Write "Wish You"
+            () => {
+                writeText('Wish You', centerX, centerY + 150, 36, '#6B4226', 'bold');
+            },
+            // Frame 27: Write "All The Best"
+            () => {
+                writeText('All The Best!', centerX, centerY + 200, 36, '#6B4226', 'bold');
+            }
+        ];
+
+        function animate() {
+            clearCanvas();
+
+            // Redraw all previous frames
+            for (let i = 0; i <= animationStep && i < animationFrames.length; i++) {
+                animationFrames[i]();
+            }
+
+            animationStep++;
+
+            // Continue animation if there are more frames
+            if (animationStep < animationFrames.length) {
+                setTimeout(animate, delayBetweenSteps);
+            }
+        }
+
+        // Start animation
+        animate();
+    </script>
+</body>
+</html>
